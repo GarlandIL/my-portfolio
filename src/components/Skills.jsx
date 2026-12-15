@@ -1,172 +1,331 @@
-// src/components/Skills.jsx
-import { motion } from 'framer-motion';
 import { useState } from 'react';
-import {
-  SiReact,
-  SiJavascript,
-  SiTypescript,
-  SiTailwindcss,
-  SiNextdotjs,
-  SiPython,
-  SiFlask,
-  SiDjango,
-  SiBootstrap,
-  SiSass,
-  SiGit,
-  SiFigma,
-  SiJest,
-  SiNodedotjs,
-  SiMongodb,
-  SiPostgresql,
-  SiDocker
-} from 'react-icons/si';
+import { motion } from 'framer-motion';
+import { FiCheck, FiCommand, FiEye, FiSliders } from 'react-icons/fi';
+import { CAPABILITIES } from '../data/portfolioData';
 
-const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('frontend');
+const MOTION_PRESETS = [
+  {
+    id: 'snappy',
+    label: 'Snappy',
+    note: 'Default UI controls & docks',
+    transition: { type: 'spring', stiffness: 460, damping: 32, mass: 0.8 },
+    code: 'spring({ stiffness: 460, damping: 32 })',
+  },
+  {
+    id: 'editorial',
+    label: 'Editorial',
+    note: 'Measured page reveals',
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    code: 'cubic-bezier(0.22, 1, 0.36, 1) · 450ms',
+  },
+  {
+    id: 'tactile',
+    label: 'Bouncy',
+    note: 'Playful micro-confirmations',
+    transition: { type: 'spring', stiffness: 320, damping: 16, mass: 0.9 },
+    code: 'spring({ stiffness: 320, damping: 16 })',
+  },
+  {
+    id: 'reduced',
+    label: 'Reduced',
+    note: 'prefers-reduced-motion safe',
+    transition: { duration: 0.01 },
+    code: 'duration: 0ms (instant state swap)',
+  },
+];
 
-  const skillCategories = {
-    frontend: [
-      { icon: <SiReact />, name: 'React', level: 95, color: '#61DAFB' },
-      { icon: <SiJavascript />, name: 'JavaScript', level: 90, color: '#F7DF1E' },
-      { icon: <SiTypescript />, name: 'TypeScript', level: 85, color: '#3178C6' },
-      { icon: <SiTailwindcss />, name: 'Tailwind', level: 92, color: '#06B6D4' },
-      { icon: <SiNextdotjs />, name: 'Next.js', level: 88, color: '#000000' },
-      { icon: <SiSass />, name: 'SASS', level: 83, color: '#CC6699' },
-    ],
-    backend: [
-      { icon: <SiNodedotjs />, name: 'Node.js', level: 85, color: '#339933' },
-      { icon: <SiPython />, name: 'Python', level: 80, color: '#3776AB' },
-      { icon: <SiFlask />, name: 'Flask', level: 75, color: '#ffffff' },
-      { icon: <SiDjango />, name: 'Django', level: 70, color: '#092E20' },
-      { icon: <SiMongodb />, name: 'MongoDB', level: 78, color: '#47A248' },
-      { icon: <SiPostgresql />, name: 'PostgreSQL', level: 82, color: '#336791' },
-    ],
-    tools: [
-      { icon: <SiGit />, name: 'Git', level: 90, color: '#F05032' },
-      { icon: <SiFigma />, name: 'Figma', level: 78, color: '#F24E1E' },
-      { icon: <SiJest />, name: 'Jest', level: 82, color: '#C21325' },
-      { icon: <SiDocker />, name: 'Docker', level: 75, color: '#2496ED' },
-      { icon: <SiBootstrap />, name: 'Bootstrap', level: 85, color: '#7952B3' },
-    ],
-  };
+const TOKEN_PAIRS = [
+  {
+    id: 'ink-paper',
+    label: 'Primary Text',
+    fgName: 'ink',
+    fg: '#141413',
+    bgName: 'paper',
+    bg: '#F4F1EA',
+    sample: 'Headlines & primary interface copy',
+  },
+  {
+    id: 'muted-paper',
+    label: 'Body Copy',
+    fgName: 'muted',
+    fg: '#5A5750',
+    bgName: 'paper',
+    bg: '#F4F1EA',
+    sample: 'Descriptions & secondary metadata',
+  },
+  {
+    id: 'paper-ink',
+    label: 'Inverted Dock',
+    fgName: 'paper',
+    fg: '#F4F1EA',
+    bgName: 'ink',
+    bg: '#141413',
+    sample: 'Primary CTAs & floating navigation',
+  },
+  {
+    id: 'surface-accent',
+    label: 'Accent State',
+    fgName: 'surface',
+    fg: '#FAF8F4',
+    bgName: 'accent',
+    bg: '#D9381E',
+    sample: 'Interactive hover & active emphasis',
+  },
+];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.2,
-      },
-    },
-  };
+// Real W3C WCAG 2.1 relative luminance & contrast calculation
+const hexToLuminance = (hex) => {
+  const clean = hex.replace('#', '');
+  const rgb = [0, 2, 4].map((offset) => {
+    const channel = parseInt(clean.slice(offset, offset + 2), 16) / 255;
+    return channel <= 0.03928
+      ? channel / 12.92
+      : Math.pow((channel + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+};
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring', stiffness: 300 },
-    },
-  };
+const getContrastRatio = (fg, bg) => {
+  const l1 = hexToLuminance(fg);
+  const l2 = hexToLuminance(bg);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+};
 
-  const categories = [
-    { key: 'frontend', label: 'Frontend', icon: '🎨' },
-    { key: 'backend', label: 'Backend', icon: '⚙️' },
-    { key: 'tools', label: 'Tools & Others', icon: '🛠️' },
-  ];
+const Skills = ({ onOpenCommand }) => {
+  const [presetId, setPresetId] = useState('snappy');
+  const [expanded, setExpanded] = useState(false);
+  const [pairId, setPairId] = useState(TOKEN_PAIRS[0].id);
+
+  const activePreset =
+    MOTION_PRESETS.find((p) => p.id === presetId) || MOTION_PRESETS[0];
+  const activePair =
+    TOKEN_PAIRS.find((p) => p.id === pairId) || TOKEN_PAIRS[0];
+
+  const contrastRatio = getContrastRatio(activePair.fg, activePair.bg);
+  const wcagGrade =
+    contrastRatio >= 7 ? 'AAA' : contrastRatio >= 4.5 ? 'AA' : 'AA Large';
 
   return (
-    <section id="skills" className="py-20 bg-gray-900 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-            Technical Arsenal
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            A comprehensive toolkit for building modern, scalable web applications
-          </p>
-        </motion.div>
-
-        {/* Category Tabs */}
-        <div className="flex justify-center mb-12">
-          <div className="bg-gray-800 rounded-xl p-2 flex gap-2">
-            {categories.map((category) => (
-              <button
-                key={category.key}
-                onClick={() => setActiveCategory(category.key)}
-                className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 ${
-                  activeCategory === category.key
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700'
-                }`}
-              >
-                <span>{category.icon}</span>
-                {category.label}
-              </button>
-            ))}
+    <section id="craft" className="border-b border-hairline">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        {/* Section header */}
+        <div className="max-w-2xl mb-14">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-3">
+            <span className="text-accent">03</span> / Craft &amp; Capabilities
           </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.08]">
+            How I engineer{' '}
+            <span className="font-serif italic font-normal">interfaces</span>.
+          </h2>
+          <p className="mt-4 text-base text-muted leading-relaxed">
+            No arbitrary percentage bars. Just the core disciplines, production tools,
+            and interaction details I rely on to ship maintainable frontend systems.
+          </p>
         </div>
 
-        {/* Skills Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          key={activeCategory}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {skillCategories[activeCategory].map((tech, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, rotateY: 5 }}
-              className="group relative p-6 bg-gray-800 rounded-xl hover:bg-gray-700/50 transition-all duration-300 border border-gray-700 hover:border-blue-400/30"
+        {/* 4-column Architectural Capabilities Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline bg-surface rounded-xl overflow-hidden shadow-editorial">
+          {CAPABILITIES.map((cap) => (
+            <div
+              key={cap.index}
+              className="p-6 border-r border-b border-hairline flex flex-col justify-between"
             >
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-400/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div>
+                <div className="font-mono text-xs text-accent mb-4">{cap.index}</div>
+                <h3 className="text-lg font-semibold tracking-tight text-ink">
+                  {cap.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-muted leading-relaxed">
+                  {cap.description}
+                </p>
+              </div>
 
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-4">
-                  <motion.span
-                    whileHover={{ rotate: 360, scale: 1.2 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-3xl relative z-10"
-                    style={{ color: tech.color }}
+              <div className="mt-6 pt-4 border-t border-hairline/80 flex flex-wrap gap-1.5">
+                {cap.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="px-2 py-0.5 rounded bg-paper border border-hairline/80 font-mono text-[11px] text-ink/85"
                   >
-                    {tech.icon}
-                  </motion.span>
-                  <h3 className="text-xl font-semibold text-gray-100 relative z-10">
-                    {tech.name}
-                  </h3>
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Live Frontend Craft Mini-Lab: self-contained interactive proof of craft */}
+        <div className="mt-14 pt-8 border-t border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-1.5">
+                <span className="text-accent">Under the Hood</span>
+                <span>/</span>
+                <span>Interactive Sandboxes</span>
+              </div>
+              <p className="text-sm text-muted">
+                Test the motion physics and WCAG color contrast tokens behind this site. Changes apply only inside each preview card.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Interactive Motion & Layout State Tuner */}
+            <div className="lg:col-span-7 rounded-xl border border-hairline bg-surface p-6 shadow-editorial flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                    <FiSliders className="w-3.5 h-3.5 text-accent" />
+                    <span>Motion Sandbox · Preview Only</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-subtle">
+                    {activePreset.note}
+                  </span>
                 </div>
-                <span className="text-gray-400 text-sm relative z-10">
-                  {tech.level}%
+
+              {/* Preset selector */}
+              <div className="flex flex-wrap gap-1.5 mb-5">
+                {MOTION_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      setPresetId(preset.id);
+                      setExpanded((prev) => !prev);
+                    }}
+                    className={`px-3 py-1.5 rounded-md font-mono text-xs border transition-colors ${
+                      presetId === preset.id
+                        ? 'bg-ink text-paper border-ink'
+                        : 'bg-paper text-muted border-hairline hover:border-ink/40 hover:text-ink'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Live morphing stage */}
+              <div className="rounded-lg border border-hairline bg-paper blueprint-dots p-5 min-h-[124px] flex items-center justify-center">
+                <motion.button
+                  type="button"
+                  layout
+                  transition={activePreset.transition}
+                  onClick={() => setExpanded((prev) => !prev)}
+                  className={`text-left bg-ink text-paper shadow-editorial border border-ink/20 overflow-hidden ${
+                    expanded ? 'w-full max-w-sm rounded-xl p-4' : 'rounded-full px-4 py-2.5'
+                  }`}
+                >
+                  <motion.div
+                    layout="position"
+                    className="flex items-center justify-between gap-3"
+                  >
+                    <span className="inline-flex items-center gap-2 text-xs font-medium">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                      <span>
+                        {expanded ? 'Deployment Verified · Production' : 'Click to test spring state'}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[10px] text-paper/60">
+                      {expanded ? 'Collapse' : 'Expand'}
+                    </span>
+                  </motion.div>
+
+                  {expanded && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.18 }}
+                      className="mt-3 pt-3 border-t border-white/15 flex items-center justify-between font-mono text-[11px] text-paper/75"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <FiCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>a11y · 60fps layout</span>
+                      </span>
+                      <span>{activePreset.label}</span>
+                    </motion.div>
+                  )}
+                </motion.button>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-[11px] text-subtle">
+              <span className="truncate">{activePreset.code}</span>
+              <span className="shrink-0 ml-2">Framer Motion</span>
+            </div>
+          </div>
+
+          {/* Live WCAG Contrast & Design Token Auditor */}
+          <div className="lg:col-span-5 rounded-xl border border-hairline bg-surface p-6 shadow-editorial flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <FiEye className="w-3.5 h-3.5 text-accent" />
+                  <span>Token Audit · Live WCAG Check</span>
+                </div>
+                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-700/20">
+                  WCAG {wcagGrade}
                 </span>
               </div>
 
-              <div className="relative h-3 bg-gray-700 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${tech.level}%` }}
-                  transition={{ duration: 1.2, delay: index * 0.1 }}
-                  className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-blue-400 to-purple-600 shadow-lg"
-                  style={{ boxShadow: `0 0 10px ${tech.color}40` }}
-                />
-                <motion.div
-                  animate={{ x: [-100, 300] }}
-                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                  className="absolute top-0 left-0 h-full w-20 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
-                />
+              {/* Token pair selector */}
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {TOKEN_PAIRS.map((pair) => (
+                  <button
+                    key={pair.id}
+                    type="button"
+                    onClick={() => setPairId(pair.id)}
+                    className={`px-2.5 py-1.5 rounded-md font-mono text-[11px] border transition-colors ${
+                      pairId === pair.id
+                        ? 'bg-ink text-paper border-ink'
+                        : 'bg-paper text-muted border-hairline hover:border-ink/40 hover:text-ink'
+                    }`}
+                  >
+                    {pair.label}
+                  </button>
+                ))}
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
+
+              {/* Live token swatch preview */}
+              <div
+                style={{ backgroundColor: activePair.bg, color: activePair.fg }}
+                className="rounded-lg border border-hairline p-4 transition-colors duration-200"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-lg font-semibold tracking-tight">Aa</span>
+                  <span className="font-mono text-sm font-medium tabular-nums">
+                    {contrastRatio.toFixed(2)}:1
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs opacity-90">{activePair.sample}</p>
+                <div className="mt-3 pt-2.5 border-t border-current/15 flex items-center justify-between font-mono text-[10px] opacity-80">
+                  <span>
+                    {activePair.fgName} ({activePair.fg})
+                  </span>
+                  <span>
+                    on {activePair.bgName} ({activePair.bg})
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] text-subtle">
+                Keyboard-first · Focus-visible
+              </span>
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-paper text-ink hover:border-ink transition-colors font-mono text-[11px]"
+              >
+                <FiCommand className="w-3 h-3" />
+                <span>Try ⌘K</span>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
       </div>
     </section>
   );

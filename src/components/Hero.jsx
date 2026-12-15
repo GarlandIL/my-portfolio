@@ -1,221 +1,190 @@
-// src/components/Hero.jsx
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiDownload } from 'react-icons/fi';
-import { SiReact, SiTailwindcss, SiJavascript } from 'react-icons/si';
+import {
+  FiArrowDown,
+  FiArrowUpRight,
+  FiCheck,
+  FiCopy,
+  FiGithub,
+  FiLinkedin,
+} from 'react-icons/fi';
 import headshot from '../assets/headshot1.png';
-import { useEffect, useState, useMemo } from 'react';
+import { PROFILE } from '../data/portfolioData';
 
-const Hero = () => {
-  const [text, setText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
-  const roles = useMemo(() => [
-    'Web Developer',
-    'Technical Writer',
-    'AI/ML Enthusiast'
-  ], []);
-
-  useEffect(() => {
-    const handleType = () => {
-      const current = loopNum % roles.length;
-      const fullText = roles[current];
-
-      setText(isDeleting 
-        ? fullText.substring(0, text.length - 1)
-        : fullText.substring(0, text.length + 1)
-      );
-
-      setTypingSpeed(isDeleting ? 30 : 150);
-
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 500);
-      } else if (isDeleting && text === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-
-    const timer = setTimeout(handleType, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, typingSpeed, roles]);
-
-  const variants = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-  };
-
-  const handleScrollToProjects = () => {
-    const projectsSection = document.querySelector('#projects');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  };
-
+const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-gray-900 pt-24 px-4 sm:px-8 lg:px-16 relative overflow-hidden">
-      {/* Simplified Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-400/10 to-purple-600/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-purple-400/10 to-pink-600/10 rounded-full blur-3xl"
-        />
-      </div>
-
-      <div className="w-full mx-auto -mt-20 grid lg:grid-cols-2 gap-12 items-center">
-        {/* Text Content */}
-        <div className="space-y-6 relative z-10 ml-20">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold"
-          >
-            <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-              I'm Garland
-            </span>
-            <br />
-            <span className="text-gray-300 h-16 inline-block">
-              {text}
-              <span className="animate-pulse">|</span>
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-gray-400 text-lg md:text-xl max-w-2xl"
-          >
-            Crafting pixel-perfect, interactive web experiences that blend creativity 
-            with cutting-edge technology. Transforming ideas into digital reality.
-          </motion.p>
-
-          {/* CTA + Tech Stack */}
-          <motion.div
-            initial="initial"
-            animate="animate"
-            transition={{ staggerChildren: 0.1 }}
-            className="flex flex-col sm:flex-row items-start gap-4"
-          >
-            <div className="flex gap-4">
-              <motion.button
-                variants={variants}
-                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleScrollToProjects}
-                className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-lg font-medium flex items-center gap-2 shadow-lg"
+    <section
+      id="overview"
+      className="relative border-b border-hairline"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left column: Editorial typography and clear frontend positioning */}
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-7"
               >
-                View My Work
-                <FiArrowRight className="mt-1" />
-              </motion.button>
+                <span className="inline-block w-5 h-px bg-accent" />
+                <span>Frontend Engineer · React · TypeScript · UI Craft</span>
+              </motion.div>
 
-              <motion.button
-                variants={variants}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="border-2 border-gray-600 text-gray-300 hover:border-blue-400 hover:text-blue-400 px-8 py-4 rounded-lg font-medium flex items-center gap-2 transition-colors"
+              <motion.h1
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.06 }}
+                className="text-[2.65rem] sm:text-[3.75rem] lg:text-[4.35rem] leading-[1.03] tracking-[-0.03em] font-semibold text-ink"
               >
-                <FiDownload />
-                Resume
-              </motion.button>
+                Building fast, tactile{' '}
+                <span className="font-serif italic font-normal text-[1.08em] text-ink">
+                  interfaces
+                </span>{' '}
+                with architectural clarity<span className="text-accent">.</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14 }}
+                className="mt-7 text-base sm:text-lg text-muted leading-relaxed max-w-xl"
+              >
+                I&apos;m <span className="text-ink font-medium">{PROFILE.name}</span>, a
+                frontend engineer focused on component systems, predictable state
+                architecture, and responsive web applications that feel effortless to
+                use and clean to maintain.
+              </motion.p>
+
+              {/* Primary actions */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.2 }}
+                className="mt-9 flex flex-wrap items-center gap-3"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigate('work')}
+                  className="inline-flex items-center gap-2.5 h-11 px-5 rounded-lg bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors"
+                >
+                  <span>Selected Work</span>
+                  <FiArrowDown className="w-4 h-4" />
+                </button>
+
+                <a
+                  href={PROFILE.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-hairline bg-surface text-ink text-sm font-medium hover:border-ink transition-colors"
+                >
+                  <span>View Resume</span>
+                  <FiArrowUpRight className="w-4 h-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onCopyEmail}
+                  className="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-hairline bg-transparent text-muted hover:text-ink hover:border-ink/40 transition-colors font-mono text-xs"
+                >
+                  {emailCopied ? (
+                    <>
+                      <FiCheck className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="text-emerald-800">Email copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy className="w-3.5 h-3.5" />
+                      <span>{PROFILE.email}</span>
+                    </>
+                  )}
+                </button>
+              </motion.div>
             </div>
 
+            {/* Structured engineering spec ledger */}
             <motion.div
-              variants={variants}
-              className="flex items-center gap-4 text-gray-400"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mt-12 pt-7 border-t border-hairline grid grid-cols-2 sm:grid-cols-3 gap-6"
             >
-              <span className="hidden sm:block h-px w-12 bg-gray-700"></span>
-              <div className="flex gap-4">
-                <motion.div whileHover={{ scale: 1.2, rotate: 5 }}>
-                  <SiReact className="w-8 h-8 hover:text-blue-400 transition-colors cursor-pointer" />
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.2, rotate: -5 }}>
-                  <SiTailwindcss className="w-8 h-8 hover:text-cyan-400 transition-colors cursor-pointer" />
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.2, rotate: 5 }}>
-                  <SiJavascript className="w-8 h-8 hover:text-yellow-400 transition-colors cursor-pointer" />
-                </motion.div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-subtle mb-1.5">
+                  Core Stack
+                </div>
+                <div className="text-sm font-medium text-ink">
+                  React, TypeScript, Angular, Tailwind
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-subtle mb-1.5">
+                  Focus
+                </div>
+                <div className="text-sm font-medium text-ink">
+                  UI Systems, Motion &amp; Full-Stack UX
+                </div>
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-subtle mb-1.5">
+                  Profiles
+                </div>
+                <div className="flex items-center gap-4 text-sm font-medium text-ink">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+                  >
+                    <FiGithub className="w-4 h-4" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+                  >
+                    <FiLinkedin className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
+          </div>
+
+          {/* Right column: Editorial Print Specimen Portrait */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16 }}
+            className="lg:col-span-5 lg:pl-4"
+          >
+            <figure className="group bg-surface border border-hairline rounded-xl p-3 shadow-editorial max-w-md mx-auto lg:max-w-none">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-well border border-hairline/70">
+                <img
+                  src={headshot}
+                  alt="Portrait of Garland Leo"
+                  loading="eager"
+                  className="w-full h-full object-cover object-top grayscale-[82%] contrast-[1.06] sepia-[12%] brightness-[0.98] group-hover:grayscale-0 group-hover:sepia-0 group-hover:contrast-[1.02] group-hover:scale-[1.02] transition-all duration-700 ease-out"
+                />
+                {/* Subtle archival inner hairline */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/10 rounded-lg"
+                />
+              </div>
+
+              <figcaption className="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-[11px] text-subtle">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <span>FIG. 01 / GARLAND LEO</span>
+                </span>
+                <span>KADUNA · REMOTE</span>
+              </figcaption>
+            </figure>
           </motion.div>
         </div>
-
-        {/* Refined Headshot Section */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative flex justify-center lg:justify-center"
-        >
-          {/* Main headshot container with subtle floating animation */}
-          <motion.div 
-            animate={{ 
-              y: [0, -8, 0],
-              rotateY: [0, 2, 0]
-            }}
-            transition={{ 
-              duration: 4, 
-              repeat: Infinity, 
-              ease: "easeInOut" 
-            }}
-            className="relative group"
-          >
-            {/* Glowing backdrop */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-purple-600/20 rounded-3xl blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-            
-            {/* Image container */}
-            <div className="relative w-72 h-120 sm:w-80 sm:h-96 rounded-2xl overflow-hidden border border-gray-700/50 shadow-2xl bg-gradient-to-br from-gray-800 to-gray-900">
-              <img 
-                src={headshot}
-                alt="Garland" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="eager"
-              />
-              
-              {/* Subtle overlay gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 via-transparent to-transparent" />
-              
-              {/* Interactive border glow */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-400/0 via-purple-500/0 to-blue-400/0 group-hover:from-blue-400/30 group-hover:via-purple-500/30 group-hover:to-blue-400/30 transition-all duration-500" 
-                   style={{ 
-                     background: 'linear-gradient(45deg, transparent, transparent)',
-                     boxShadow: 'inset 0 0 0 1px transparent'
-                   }}
-                   onMouseEnter={(e) => {
-                     e.target.style.boxShadow = 'inset 0 0 0 1px rgba(59, 130, 246, 0.3)';
-                   }}
-                   onMouseLeave={(e) => {
-                     e.target.style.boxShadow = 'inset 0 0 0 1px transparent';
-                   }}
-              />
-            </div>
-
-            {/* Single, clean accent element */}
-            <motion.div 
-              animate={{ 
-                rotate: [0, 1, -1, 0],
-                scale: [1, 1.02, 1]
-              }}
-              transition={{ 
-                duration: 6, 
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-              className="absolute -inset-6 border border-blue-400/20 rounded-3xl group-hover:border-blue-400/40 transition-colors duration-500"
-            />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );
