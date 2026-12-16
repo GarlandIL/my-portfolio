@@ -1,8 +1,19 @@
 import { motion } from 'framer-motion';
 import { FiCommand } from 'react-icons/fi';
-import { NAV_SECTIONS } from '../data/portfolioData';
+import { NAV_SECTIONS } from '../../data/navigation';
+import type { SectionId } from '../../types/portfolio';
 
-const FloatingDock = ({ activeSection, onNavigate, onOpenCommand }) => {
+interface FloatingDockProps {
+  activeSection: SectionId;
+  onNavigate: (sectionId: SectionId) => void;
+  onOpenCommand: () => void;
+}
+
+export function FloatingDock({
+  activeSection,
+  onNavigate,
+  onOpenCommand,
+}: FloatingDockProps) {
   return (
     <nav
       aria-label="Primary section navigation"
@@ -57,6 +68,4 @@ const FloatingDock = ({ activeSection, onNavigate, onOpenCommand }) => {
       </div>
     </nav>
   );
-};
-
-export default FloatingDock;
+}

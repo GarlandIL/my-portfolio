@@ -12,28 +12,48 @@ import {
   FiPhone,
   FiSend,
 } from 'react-icons/fi';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../../data/profile';
+import { useClipboard } from '../../hooks/useClipboard';
 
 const INQUIRY_TOPICS = [
   'Frontend Role',
   'Contract Project',
   'Technical Collaboration',
   'General Inquiry',
-];
+] as const;
 
-const Contact = ({ onCopyEmail, emailCopied }) => {
-  const [topic, setTopic] = useState(INQUIRY_TOPICS[0]);
-  const [preparedDraft, setPreparedDraft] = useState(null);
-  const [draftCopied, setDraftCopied] = useState(false);
+type InquiryTopic = (typeof INQUIRY_TOPICS)[number];
+
+interface ContactFormValues {
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface PreparedDraft {
+  subject: string;
+  body: string;
+  mailtoUrl: string;
+}
+
+interface ContactProps {
+  onCopyEmail: () => void;
+  emailCopied: boolean;
+}
+
+export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
+  const [topic, setTopic] = useState<InquiryTopic>(INQUIRY_TOPICS[0]);
+  const [preparedDraft, setPreparedDraft] = useState<PreparedDraft | null>(null);
+  const { copied: draftCopied, copy: copyDraftText } = useClipboard(2500);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm();
+  } = useForm<ContactFormValues>();
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: ContactFormValues) => {
     const subject = `[${topic}] ${data.name} (Portfolio Inquiry)`;
     const body = `Hi Garland,\n\n${data.message}\n\n---\nName: ${data.name}\nEmail: ${data.email}\nTopic: ${topic}`;
     const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
@@ -41,23 +61,15 @@ const Contact = ({ onCopyEmail, emailCopied }) => {
     )}&body=${encodeURIComponent(body)}`;
 
     setPreparedDraft({ subject, body, mailtoUrl });
-    setDraftCopied(false);
-
     window.location.href = mailtoUrl;
     reset();
   };
 
-  const handleCopyDraft = async () => {
+  const handleCopyDraft = () => {
     if (!preparedDraft) return;
-    try {
-      await navigator.clipboard.writeText(
-        `To: ${PROFILE.email}\nSubject: ${preparedDraft.subject}\n\n${preparedDraft.body}`
-      );
-      setDraftCopied(true);
-      setTimeout(() => setDraftCopied(false), 2500);
-    } catch {
-      setDraftCopied(false);
-    }
+    void copyDraftText(
+      `To: ${PROFILE.email}\nSubject: ${preparedDraft.subject}\n\n${preparedDraft.body}`
+    );
   };
 
   return (
@@ -80,7 +92,6 @@ const Contact = ({ onCopyEmail, emailCopied }) => {
               selected contract builds. Reach out directly. I reply within 24 hours.
             </p>
 
-            {/* Direct details list */}
             <div className="mt-8 border-t border-hairline divide-y divide-hairline">
               <div className="py-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
@@ -144,7 +155,6 @@ const Contact = ({ onCopyEmail, emailCopied }) => {
               </div>
             </div>
 
-            {/* Verified external profiles */}
             <div className="mt-6 flex flex-wrap gap-2.5">
               <a
                 href={PROFILE.github}
@@ -179,7 +189,7 @@ const Contact = ({ onCopyEmail, emailCopied }) => {
             </div>
           </div>
 
-          {/* Right column: Honest direct email composer (no fake submission) */}
+          {/* Right column: Honest direct email composer */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit(onSubmit)}
@@ -336,6 +346,4 @@ const Contact = ({ onCopyEmail, emailCopied }) => {
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

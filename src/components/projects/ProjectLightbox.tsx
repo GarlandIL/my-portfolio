@@ -1,8 +1,25 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi';
+import type { ProjectScreenshot } from '../../types/portfolio';
 
-const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onChangeIndex }) => {
+interface ProjectLightboxProps {
+  isOpen: boolean;
+  onClose: () => void;
+  images: readonly ProjectScreenshot[];
+  title: string;
+  activeIndex: number;
+  onChangeIndex: (nextIndex: number) => void;
+}
+
+export function ProjectLightbox({
+  isOpen,
+  onClose,
+  images,
+  title,
+  activeIndex,
+  onChangeIndex,
+}: ProjectLightboxProps) {
   const hasMultiple = images.length > 1;
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(images.length - 1, 0));
   const current = images[safeIndex];
@@ -10,12 +27,12 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         onClose();
-      } else if (e.key === 'ArrowRight' && hasMultiple) {
+      } else if (event.key === 'ArrowRight' && hasMultiple) {
         onChangeIndex((safeIndex + 1) % images.length);
-      } else if (e.key === 'ArrowLeft' && hasMultiple) {
+      } else if (event.key === 'ArrowLeft' && hasMultiple) {
         onChangeIndex((safeIndex - 1 + images.length) % images.length);
       }
     };
@@ -49,10 +66,9 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
             className="w-full max-w-5xl rounded-xl bg-surface border border-hairline shadow-2xl overflow-hidden"
           >
-            {/* Top bar */}
             <div className="px-4 sm:px-5 h-12 border-b border-hairline bg-paper flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <span className="font-mono text-xs text-accent">
@@ -96,7 +112,6 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
               </div>
             </div>
 
-            {/* Main screenshot stage */}
             <div className="relative bg-well/60 p-3 sm:p-6 flex items-center justify-center min-h-[45vh] max-h-[72vh]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -135,7 +150,6 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
               )}
             </div>
 
-            {/* Caption & thumbnail strip */}
             <div className="px-4 sm:px-5 py-3 border-t border-hairline bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p className="text-xs sm:text-sm text-muted">
                 {current.caption || `${title} (Screen ${safeIndex + 1})`}
@@ -143,9 +157,9 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
 
               {hasMultiple && (
                 <div className="flex items-center gap-1.5 overflow-x-auto">
-                  {images.map((_, idx) => (
+                  {images.map((item, idx) => (
                     <button
-                      key={idx}
+                      key={item.src}
                       type="button"
                       onClick={() => onChangeIndex(idx)}
                       className={`px-2.5 py-1 rounded font-mono text-[11px] border transition-colors ${
@@ -165,6 +179,4 @@ const ProjectGallery = ({ isOpen, onClose, images = [], title, activeIndex, onCh
       )}
     </AnimatePresence>
   );
-};
-
-export default ProjectGallery;
+}

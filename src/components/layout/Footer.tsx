@@ -1,14 +1,20 @@
 import { FiArrowUp } from 'react-icons/fi';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../../data/profile';
+import type { SectionId } from '../../types/portfolio';
 
-const Footer = ({ onNavigate, onOpenCommand }) => {
+interface FooterProps {
+  onNavigate: (sectionId: SectionId) => void;
+  onOpenCommand: () => void;
+}
+
+export function Footer({ onNavigate, onOpenCommand }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="pb-24 sm:pb-28 pt-10 bg-paper">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-subtle">
         <div>
-          © {year} {PROFILE.name}. Designed &amp; engineered with React, Tailwind &amp; Framer Motion.
+          © {year} {PROFILE.name}. Designed &amp; engineered with React, TypeScript, Tailwind &amp; Framer Motion.
         </div>
 
         <div className="flex items-center gap-4">
@@ -32,6 +38,4 @@ const Footer = ({ onNavigate, onOpenCommand }) => {
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

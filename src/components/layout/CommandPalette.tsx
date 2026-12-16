@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   FiArrowRight,
@@ -10,21 +11,41 @@ import {
   FiSearch,
   FiX,
 } from 'react-icons/fi';
-import { NAV_SECTIONS, PROFILE, PROJECTS } from '../data/portfolioData';
+import { NAV_SECTIONS } from '../../data/navigation';
+import { PROFILE } from '../../data/profile';
+import { PROJECTS } from '../../data/projects';
+import type { Project, SectionId } from '../../types/portfolio';
 
-const CommandPalette = ({
+interface CommandItem {
+  id: string;
+  group: 'Sections' | 'Actions' | 'Links' | 'Projects';
+  label: string;
+  meta: string;
+  icon: ReactNode;
+  action: () => void;
+}
+
+interface CommandPaletteProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onNavigate: (sectionId: SectionId) => void;
+  onCopyEmail: () => void;
+  onSelectProject: (project: Project) => void;
+}
+
+export function CommandPalette({
   isOpen,
   onClose,
   onNavigate,
   onCopyEmail,
   onSelectProject,
-}) => {
+}: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const items = useMemo(() => {
-    const navigationItems = NAV_SECTIONS.map((s) => ({
+  const items = useMemo<CommandItem[]>(() => {
+    const navigationItems: CommandItem[] = NAV_SECTIONS.map((s) => ({
       id: `nav-${s.id}`,
       group: 'Sections',
       label: `Jump to ${s.label}`,
@@ -33,7 +54,7 @@ const CommandPalette = ({
       action: () => onNavigate(s.id),
     }));
 
-    const quickActions = [
+    const quickActions: CommandItem[] = [
       {
         id: 'copy-email',
         group: 'Actions',
@@ -68,7 +89,7 @@ const CommandPalette = ({
       },
     ];
 
-    const projectItems = PROJECTS.map((project) => ({
+    const projectItems: CommandItem[] = PROJECTS.map((project) => ({
       id: `project-${project.id}`,
       group: 'Projects',
       label: `${project.title}: ${project.subtitle}`,
@@ -90,12 +111,11 @@ const CommandPalette = ({
   }, [query, onNavigate, onCopyEmail, onSelectProject]);
 
   useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      const t = setTimeout(() => inputRef.current?.focus(), 30);
-      return () => clearTimeout(t);
-    }
+    if (!isOpen) return;
+    setQuery('');
+    setSelectedIndex(0);
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
+    return () => window.clearTimeout(timer);
   }, [isOpen]);
 
   useEffect(() => {
@@ -105,20 +125,20 @@ const CommandPalette = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
         setSelectedIndex((prev) => (items.length ? (prev + 1) % items.length : 0));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
         setSelectedIndex((prev) =>
           items.length ? (prev - 1 + items.length) % items.length : 0
         );
-      } else if (e.key === 'Enter' && items[selectedIndex]) {
-        e.preventDefault();
+      } else if (event.key === 'Enter' && items[selectedIndex]) {
+        event.preventDefault();
         items[selectedIndex].action();
         onClose();
       }
@@ -129,10 +149,11 @@ const CommandPalette = ({
   }, [isOpen, items, selectedIndex, onClose]);
 
   const grouped = useMemo(() => {
-    const map = new Map();
+    const map = new Map<string, Array<CommandItem & { flatIndex: number }>>();
     items.forEach((item, flatIndex) => {
-      if (!map.has(item.group)) map.set(item.group, []);
-      map.get(item.group).push({ ...item, flatIndex });
+      const existing = map.get(item.group) ?? [];
+      existing.push({ ...item, flatIndex });
+      map.set(item.group, existing);
     });
     return Array.from(map.entries());
   }, [items]);
@@ -156,17 +177,16 @@ const CommandPalette = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
             className="w-full max-w-xl rounded-xl bg-surface border border-hairline shadow-2xl overflow-hidden"
           >
-            {/* Search input */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-hairline">
               <FiSearch className="w-4 h-4 text-subtle shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(event) => setQuery(event.target.value)}
                 placeholder="Type a command, section, or project..."
                 className="w-full bg-transparent text-sm text-ink placeholder:text-subtle outline-none"
               />
@@ -180,7 +200,6 @@ const CommandPalette = ({
               </button>
             </div>
 
-            {/* Results list */}
             <div className="max-h-[52vh] overflow-y-auto p-2">
               {grouped.length === 0 ? (
                 <div className="py-10 text-center text-sm text-muted">
@@ -238,20 +257,17 @@ const CommandPalette = ({
               )}
             </div>
 
-            {/* Keyboard hints */}
             <div className="px-4 py-2.5 border-t border-hairline bg-paper/60 flex items-center justify-between font-mono text-[11px] text-subtle">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Select</span>
                 <span>Esc Close</span>
               </div>
-              <span>Garland Leo</span>
+              <span>{PROFILE.name}</span>
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
   );
-};
-
-export default CommandPalette;
+}

@@ -7,15 +7,19 @@ import {
   FiGithub,
   FiLinkedin,
 } from 'react-icons/fi';
-import headshot from '../assets/headshot1.png';
-import { PROFILE } from '../data/portfolioData';
+import headshot from '../../assets/profile/headshot.png';
+import { PROFILE } from '../../data/profile';
+import type { SectionId } from '../../types/portfolio';
 
-const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
+interface HeroProps {
+  onNavigate: (sectionId: SectionId) => void;
+  onCopyEmail: () => void;
+  emailCopied: boolean;
+}
+
+export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
   return (
-    <section
-      id="overview"
-      className="relative border-b border-hairline"
-    >
+    <section id="overview" className="relative border-b border-hairline">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left column: Editorial typography and clear frontend positioning */}
@@ -56,7 +60,6 @@ const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
                 use and clean to maintain.
               </motion.p>
 
-              {/* Primary actions */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -102,7 +105,6 @@ const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
               </motion.div>
             </div>
 
-            {/* Structured engineering spec ledger */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -164,11 +166,10 @@ const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-well border border-hairline/70">
                 <img
                   src={headshot}
-                  alt="Portrait of Garland Leo"
+                  alt={`Portrait of ${PROFILE.name}`}
                   loading="eager"
                   className="w-full h-full object-cover object-top grayscale-[82%] contrast-[1.06] sepia-[12%] brightness-[0.98] group-hover:grayscale-0 group-hover:sepia-0 group-hover:contrast-[1.02] group-hover:scale-[1.02] transition-all duration-700 ease-out"
                 />
-                {/* Subtle archival inner hairline */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/10 rounded-lg"
@@ -188,6 +189,4 @@ const Hero = ({ onNavigate, onCopyEmail, emailCopied }) => {
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

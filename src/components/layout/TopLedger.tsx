@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiCommand } from 'react-icons/fi';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../../data/profile';
 
-const formatLocalTime = () => {
+interface TopLedgerProps {
+  onOpenCommand: () => void;
+}
+
+function formatLocalTime(): string {
   try {
     return new Intl.DateTimeFormat('en-GB', {
       timeZone: PROFILE.timezone,
@@ -14,22 +18,21 @@ const formatLocalTime = () => {
   } catch {
     return new Date().toTimeString().slice(0, 8);
   }
-};
+}
 
-const TopLedger = ({ onOpenCommand }) => {
-  const [time, setTime] = useState(formatLocalTime);
+export function TopLedger({ onOpenCommand }: TopLedgerProps) {
+  const [time, setTime] = useState<string>(formatLocalTime);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = window.setInterval(() => {
       setTime(formatLocalTime());
     }, 1000);
-    return () => clearInterval(interval);
+    return () => window.clearInterval(interval);
   }, []);
 
   return (
     <header className="w-full border-b border-hairline bg-paper/90">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Plain typographic identity (no company logo) */}
         <a
           href="#overview"
           className="flex items-baseline gap-2.5 text-ink hover:opacity-75 transition-opacity"
@@ -40,7 +43,6 @@ const TopLedger = ({ onOpenCommand }) => {
           </span>
         </a>
 
-        {/* Live local status & timezone clock */}
         <div className="hidden md:flex items-center gap-3 font-mono text-[11px] text-muted">
           <span className="inline-flex items-center gap-1.5">
             <span className="relative flex h-2 w-2">
@@ -55,7 +57,6 @@ const TopLedger = ({ onOpenCommand }) => {
           </span>
         </div>
 
-        {/* Utility actions */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -81,6 +82,4 @@ const TopLedger = ({ onOpenCommand }) => {
       </div>
     </header>
   );
-};
-
-export default TopLedger;
+}
