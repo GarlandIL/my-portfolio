@@ -51,8 +51,9 @@ export interface Project {
   readonly category: ProjectCategory;
   readonly year: string;
   readonly featured: boolean;
-  readonly repoSlug: string;
-  readonly codeUrl: string;
+  readonly browserLabel: string;
+  readonly codeUrl?: string;
+  readonly isPrivateRepo?: boolean;
   readonly summary: string;
   readonly highlights: readonly string[];
   readonly stack: readonly string[];

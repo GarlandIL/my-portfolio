@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiGithub, FiMaximize2 } from 'react-icons/fi';
+import { FiArrowUpRight, FiGithub, FiLock, FiMaximize2 } from 'react-icons/fi';
 import type { Project } from '../../types/portfolio';
 
 interface FeaturedProjectRowProps {
@@ -37,7 +37,7 @@ export function FeaturedProjectRow({
               </div>
 
               <div className="font-mono text-[11px] text-subtle truncate">
-                github.com/{project.repoSlug}
+                {project.browserLabel}
               </div>
 
               <button
@@ -151,16 +151,27 @@ export function FeaturedProjectRow({
         </div>
 
         <div className="mt-7 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
-          <a
-            href={project.codeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-paper text-xs sm:text-sm font-medium hover:bg-accent transition-colors"
-          >
-            <FiGithub className="w-4 h-4" />
-            <span>View Source Code</span>
-            <FiArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          {project.codeUrl && !project.isPrivateRepo ? (
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-paper text-xs sm:text-sm font-medium hover:bg-accent transition-colors"
+            >
+              <FiGithub className="w-4 h-4" />
+              <span>View Source Code</span>
+              <FiArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              title="Source code is kept private for client confidentiality"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-hairline bg-well/70 text-muted text-xs sm:text-sm font-medium cursor-not-allowed select-none"
+            >
+              <FiLock className="w-3.5 h-3.5 text-subtle" />
+              <span>Private Repository</span>
+            </span>
+          )}
 
           {screenshots.length > 1 && (
             <button

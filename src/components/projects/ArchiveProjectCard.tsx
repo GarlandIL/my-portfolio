@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiLayers, FiMaximize2 } from 'react-icons/fi';
+import { FiArrowUpRight, FiLayers, FiLock, FiMaximize2 } from 'react-icons/fi';
 import type { Project } from '../../types/portfolio';
 
 interface ArchiveProjectCardProps {
@@ -93,16 +93,26 @@ export function ArchiveProjectCard({
             ))}
           </div>
 
-          <a
-            href={project.codeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.title} source code on GitHub`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent transition-colors shrink-0"
-          >
-            <span>Code</span>
-            <FiArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          {project.codeUrl && !project.isPrivateRepo ? (
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} source code on GitHub`}
+              className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent transition-colors shrink-0"
+            >
+              <span>Code</span>
+              <FiArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center gap-1 text-xs font-mono text-subtle shrink-0 select-none"
+            >
+              <FiLock className="w-3 h-3" />
+              <span>Private</span>
+            </span>
+          )}
         </div>
       </div>
     </motion.article>

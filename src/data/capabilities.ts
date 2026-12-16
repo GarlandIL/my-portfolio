@@ -20,7 +20,7 @@ export const CAPABILITIES: readonly Capability[] = [
     title: 'Backend Fluency',
     description:
       'Comfortable across the API boundary: modeling relational schemas, designing REST endpoints, and integrating real data.',
-    tools: ['JavaScript (ES6+)', 'Node.js', 'Python', 'Flask', 'Django', 'PostgreSQL', 'MongoDB'],
+    tools: ['Firebase', 'Node.js', 'Python', 'Flask', 'Django', 'PostgreSQL', 'MongoDB'],
   },
   {
     index: '04',
