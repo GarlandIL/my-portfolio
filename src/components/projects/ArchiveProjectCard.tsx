@@ -41,7 +41,7 @@ export function ArchiveProjectCard({
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-subtle">
             <span className="inline-flex items-center gap-1.5">
               <FiLayers className="w-3.5 h-3.5 text-accent" />
-              <span>UI Architecture Map</span>
+              <span>Package Architecture</span>
             </span>
             <span>{project.year}</span>
           </div>
@@ -56,7 +56,7 @@ export function ArchiveProjectCard({
                   key={mod}
                   className="font-mono text-[10px] text-muted bg-surface/90 border border-hairline rounded px-2 py-1 truncate"
                 >
-                  &lt;{mod} /&gt;
+                  {mod}
                 </div>
               ))}
             </div>
@@ -93,26 +93,41 @@ export function ArchiveProjectCard({
             ))}
           </div>
 
-          {project.codeUrl && !project.isPrivateRepo ? (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.title} source code on GitHub`}
-              className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent transition-colors shrink-0"
-            >
-              <span>Code</span>
-              <FiArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          ) : (
-            <span
-              aria-disabled="true"
-              className="inline-flex items-center gap-1 text-xs font-mono text-subtle shrink-0 select-none"
-            >
-              <FiLock className="w-3 h-3" />
-              <span>Private</span>
-            </span>
-          )}
+          <div className="flex items-center gap-3 shrink-0">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} ${project.liveLabel ?? 'live demo'}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-ink transition-colors"
+              >
+                <span>{project.liveLabel ?? 'Live'}</span>
+                <FiArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+
+            {project.codeUrl && !project.isPrivateRepo ? (
+              <a
+                href={project.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} source code on GitHub`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent transition-colors"
+              >
+                <span>Code</span>
+                <FiArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex items-center gap-1 text-xs font-mono text-subtle select-none"
+              >
+                <FiLock className="w-3 h-3" />
+                <span>Private</span>
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </motion.article>

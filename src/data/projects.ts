@@ -1,25 +1,28 @@
-import breakoutGameplay from '../assets/projects/breakout/gameplay.png';
+import folioArchiveDark from '../assets/projects/folio-trivia/archive-dark.png';
+import folioArchiveLight from '../assets/projects/folio-trivia/archive-light.jpg';
+import folioComposeStudio from '../assets/projects/folio-trivia/compose-studio.jpg';
+import folioQuizEdition from '../assets/projects/folio-trivia/quiz-edition.png';
 import fyurrLanding from '../assets/projects/fyurr/landing.png';
+import roastAuthLogin from '../assets/projects/roastcraft/auth-login.jpg';
+import roastBaristaKds from '../assets/projects/roastcraft/barista-kds.png';
+import roastHero from '../assets/projects/roastcraft/hero.jpg';
+import roastMenu from '../assets/projects/roastcraft/menu.jpg';
+import roastOrderBag from '../assets/projects/roastcraft/order-bag.jpg';
+import roastOrderTracker from '../assets/projects/roastcraft/order-tracker.png';
 import smartSeedsOverview from '../assets/projects/smart-seeds/overview.png';
 import smartSeedsRbac from '../assets/projects/smart-seeds/rbac-access.png';
 import smartSeedsSettings from '../assets/projects/smart-seeds/school-settings.png';
-import solarHeatmap from '../assets/projects/solar-ga/heatmap.png';
 import taskScreen1 from '../assets/projects/task-manager/screen-1.png';
 import taskScreen2 from '../assets/projects/task-manager/screen-2.png';
 import taskScreen3 from '../assets/projects/task-manager/screen-3.png';
 import taskScreen4 from '../assets/projects/task-manager/screen-4.png';
-import triviaScreen1 from '../assets/projects/udacitrivia/screen-1.png';
-import triviaScreen2 from '../assets/projects/udacitrivia/screen-2.png';
-import triviaScreen3 from '../assets/projects/udacitrivia/screen-3.png';
-import triviaScreen4 from '../assets/projects/udacitrivia/screen-4.png';
-import triviaScreen5 from '../assets/projects/udacitrivia/screen-5.png';
 import type { Project, ProjectFilter } from '../types/portfolio';
 
 export const PROJECT_FILTERS: readonly ProjectFilter[] = [
   'All',
-  'Frontend',
   'Full Stack',
-  'Engineering',
+  'Frontend',
+  'Open Source',
 ];
 
 export const PROJECTS: readonly Project[] = [
@@ -60,42 +63,126 @@ export const PROJECTS: readonly Project[] = [
     },
   },
   {
-    id: 'udacitrivia',
+    id: 'roastcraft-reserve',
     number: '02',
-    title: 'Udacitrivia',
-    subtitle: 'Full-Stack Trivia REST API & React SPA',
+    title: 'RoastCraft Reserve',
+    subtitle: 'Full-Stack Specialty Coffee Storefront & Barista KDS',
     category: 'Full Stack',
-    year: '2024',
+    year: '2026',
+    featured: true,
+    browserLabel: 'github.com/GarlandIL/Project-Coffee-Shop',
+    codeUrl: 'https://github.com/GarlandIL/Project-Coffee-Shop',
+    summary:
+      'Full-stack specialty coffee storefront and live bar operations platform built with Next.js 15, TypeScript, and FastAPI, uniting customer customization and real-time order tracking with a role-gated Barista Kitchen Display System and Manager recipe studio.',
+    highlights: [
+      'FastAPI, SQLAlchemy 2, and Pydantic v2 backend secured with PBKDF2-SHA256 password hashing, scoped JWT RBAC (Customer, Barista, Manager), and optional Auth0 RS256 JWKS SSO.',
+      'Next.js App Router storefront with TanStack Query, URL-synced menu filters, Cmd+K command search, live pour-ratio brew sheets, multi-item checkout, and auto-polling RC-XXXX order tracking.',
+      'Behind-the-bar KDS queue featuring elapsed-time counters, bottom-to-top ingredient ratios, optimistic ticket updates, Zod-validated Menu Studio CRUD, Docker Compose, and pytest/Vitest test suites.',
+    ],
+    stack: ['Next.js 15', 'TypeScript', 'TanStack Query', 'FastAPI', 'JWT RBAC', 'Docker'],
+    media: {
+      type: 'screenshots',
+      items: [
+        {
+          src: roastHero,
+          caption: 'Dark-roast editorial storefront landing with extraction specs and order bag navigation',
+        },
+        {
+          src: roastMenu,
+          caption: 'Seasonal tasting menu with URL-synced category filters, Hot/Iced toggles, and live search',
+        },
+        {
+          src: roastBaristaKds,
+          caption: 'Live Espresso Bar KDS queue with elapsed timers, collapsible recipe drawers, and status controls',
+        },
+        {
+          src: roastOrderTracker,
+          caption: 'Auto-updating 4-stage customer order tracker synced live with barista ticket transitions',
+        },
+        {
+          src: roastOrderBag,
+          caption: 'Slide-over Order Bag checkout drawer with live modifiers, tax, and subtotal calculations',
+        },
+        {
+          src: roastAuthLogin,
+          caption: 'JWT RBAC sign-in portal routing Barista and Manager roles directly to Bar Operations',
+        },
+      ],
+    },
+  },
+  {
+    id: 'folio-trivia',
+    number: '03',
+    title: 'Folio Trivia',
+    subtitle: 'Full-Stack Editorial Trivia Studio & REST API',
+    category: 'Full Stack',
+    year: '2026',
     featured: true,
     browserLabel: 'github.com/GarlandIL/Trivia',
     codeUrl: 'https://github.com/GarlandIL/Trivia',
     summary:
-      'Full-stack trivia management and gameplay platform pairing a React single-page application with a Python/Flask REST API backed by PostgreSQL and SQLAlchemy, complete with automated backend integration tests.',
+      'Full-stack trivia archive, question authoring studio, and quiz platform pairing a custom dark/light editorial React interface with a Python/Flask REST API backed by PostgreSQL, SQLAlchemy, and automated backend tests.',
     highlights: [
-      'RESTful Flask API supporting paginated question queries (10 per page), CRUD mutations, case-insensitive PostgreSQL ILIKE search, category filtering, and randomized quiz sessions.',
-      'SQLAlchemy relational modeling for Question and Category entities with CORS headers and structured JSON error handlers (400, 404, 422).',
-      'Automated Python unittest suite (TriviaTestCase) verifying pagination, creation, deletion, search queries, and expected failure responses alongside a multi-view React frontend.',
+      'Bespoke light and dark editorial UI featuring a Question Archive with difficulty meters, a live-preview Compose Studio, and a keyboard-driven Quiz Edition.',
+      'RESTful Flask API handling paginated queries (10 per page), CRUD mutations, case-insensitive PostgreSQL ILIKE search, category filters, and randomized /quizzes rounds.',
+      'SQLAlchemy relational modeling with CORS configuration, structured JSON error handlers (400, 404, 422), and a Python unittest integration suite.',
     ],
     stack: ['React', 'Python', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'REST API'],
     media: {
       type: 'screenshots',
       items: [
-        { src: triviaScreen1, caption: 'Categorized question browser with live search and pagination' },
-        { src: triviaScreen2, caption: 'Create question form posting to the Flask REST API' },
-        { src: triviaScreen3, caption: 'Interactive quiz session powered by the /quizzes endpoint' },
-        { src: triviaScreen4, caption: 'Live answer reveal and round score tracking' },
-        { src: triviaScreen5, caption: 'Category filtering via /categories/<id>/questions' },
+        {
+          src: folioArchiveDark,
+          caption: 'Question Archive in dark mode with section filters, keyword search, and difficulty meters',
+        },
+        {
+          src: folioQuizEdition,
+          caption: 'Quiz Edition live session with progress tracking, answer verification, and keyboard shortcuts',
+        },
+        {
+          src: folioComposeStudio,
+          caption: 'Question Studio featuring difficulty calibration and a real-time archive card preview',
+        },
+        {
+          src: folioArchiveLight,
+          caption: 'Question Archive in editorial light mode with seamless theme switching',
+        },
       ],
     },
   },
   {
+    id: 'persista',
+    number: '04',
+    title: 'Persista',
+    subtitle: 'Open-Source Browser Storage Library on npm',
+    category: 'Open Source',
+    year: '2026',
+    featured: false,
+    browserLabel: 'npmjs.com/package/persista',
+    codeUrl: 'https://github.com/GarlandIL/persista',
+    liveUrl: 'https://GarlandIL.github.io/persista/playground.html',
+    liveLabel: 'Playground',
+    summary:
+      'Published npm library wrapping localStorage with Web Crypto API (PBKDF2 + 256-bit AES-GCM) encryption, TTL expiration, type-preserving serialization (Date, Map, Set), event subscriptions, quota monitoring, and Jest test coverage.',
+    highlights: [
+      'Ships Rollup ESM/CJS/UMD bundles and TypeScript declarations (index.d.ts) with zero runtime dependencies.',
+      'Verified with 5 Jest test suites covering AES-GCM crypto, expiration events, storage usage, and input validation.',
+    ],
+    stack: ['TypeScript', 'Web Crypto API', 'Rollup', 'Jest'],
+    media: {
+      type: 'blueprint',
+      route: '$ npm install persista',
+      modules: ['AES-GCM Crypto', 'TTL Expiration', 'Event Emitter', 'Quota Monitor'],
+    },
+  },
+  {
     id: 'task-manager',
-    number: '03',
+    number: '05',
     title: 'Task Manager',
     subtitle: 'Angular Material Productivity Workspace',
     category: 'Frontend',
     year: '2024',
-    featured: true,
+    featured: false,
     browserLabel: 'github.com/GarlandIL/task-manager',
     codeUrl: 'https://github.com/GarlandIL/task-manager',
     summary:
@@ -118,7 +205,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'fyurr',
-    number: '04',
+    number: '06',
     title: 'Fyurr',
     subtitle: 'Live Music Venue & Artist Booking Platform',
     category: 'Full Stack',
@@ -140,61 +227,6 @@ export const PROJECTS: readonly Project[] = [
         {
           src: fyurrLanding,
           caption: 'Landing directory for discovering venues, artists, and shows',
-        },
-      ],
-    },
-  },
-  {
-    id: 'breakout-canvas',
-    number: '05',
-    title: 'Breakout Canvas Engine',
-    subtitle: '60fps HTML5 Arcade Simulation',
-    category: 'Frontend',
-    year: '2023',
-    featured: false,
-    browserLabel: 'github.com/GarlandIL/breakout-game',
-    codeUrl: 'https://github.com/GarlandIL/breakout-game',
-    summary:
-      'Zero-dependency arcade Breakout built directly on the HTML5 2D Canvas API with smooth frame-synced rendering, dynamic brick grids, and responsive collision physics.',
-    highlights: [
-      'Custom requestAnimationFrame loop with AABB brick collision and paddle bounce vectors.',
-      'Live HUD tracking score and remaining lives with zero external libraries.',
-    ],
-    stack: ['HTML5 Canvas', 'JavaScript', 'CSS3'],
-    media: {
-      type: 'screenshots',
-      items: [
-        {
-          src: breakoutGameplay,
-          caption: 'Live HTML5 Canvas game state with brick grid and HUD',
-        },
-      ],
-    },
-  },
-  {
-    id: 'solar-ga',
-    number: '06',
-    title: 'GA Solar Load-Shedding System',
-    subtitle: 'Genetic Algorithm Energy Optimization',
-    category: 'Engineering',
-    year: '2023',
-    featured: false,
-    browserLabel: 'github.com/GarlandIL/genetic-algorithm-optimized-energy-utilization-system',
-    codeUrl:
-      'https://github.com/GarlandIL/genetic-algorithm-optimized-energy-utilization-system',
-    summary:
-      'MATLAB optimization model applying genetic algorithms to schedule residential circuits across 24-hour solar generation curves, minimizing grid reliance during peak loads.',
-    highlights: [
-      'Multi-circuit load prioritization matrix visualized across a 24-hour duty heatmap.',
-      'Balances fluctuating solar output against essential household circuits automatically.',
-    ],
-    stack: ['MATLAB', 'Genetic Algorithms', 'Data Visualization'],
-    media: {
-      type: 'screenshots',
-      items: [
-        {
-          src: solarHeatmap,
-          caption: '24-hour circuit load-shedding heatmap and solar power output curve',
         },
       ],
     },

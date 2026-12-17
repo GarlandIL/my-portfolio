@@ -24,7 +24,7 @@ export interface Profile {
   readonly resume: string;
 }
 
-export type ProjectCategory = 'Frontend' | 'Full Stack' | 'Engineering';
+export type ProjectCategory = 'Full Stack' | 'Frontend' | 'Open Source';
 export type ProjectFilter = 'All' | ProjectCategory;
 
 export interface ProjectScreenshot {
@@ -53,6 +53,8 @@ export interface Project {
   readonly featured: boolean;
   readonly browserLabel: string;
   readonly codeUrl?: string;
+  readonly liveUrl?: string;
+  readonly liveLabel?: string;
   readonly isPrivateRepo?: boolean;
   readonly summary: string;
   readonly highlights: readonly string[];
