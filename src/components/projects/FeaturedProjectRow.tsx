@@ -115,11 +115,8 @@ export function FeaturedProjectRow({
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
             {project.title}
           </h3>
-          <p className="font-serif italic text-lg text-muted mt-0.5">
-            {project.subtitle}
-          </p>
 
-          <p className="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed">
+          <p className="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed">
             {project.summary}
           </p>
 
@@ -171,16 +168,6 @@ export function FeaturedProjectRow({
               <FiLock className="w-3.5 h-3.5 text-subtle" />
               <span>Private Repository</span>
             </span>
-          )}
-
-          {screenshots.length > 1 && (
-            <button
-              type="button"
-              onClick={() => onOpenLightbox(project, frameIndex)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-hairline bg-surface text-xs sm:text-sm font-medium text-ink hover:border-ink transition-colors"
-            >
-              <span>All {screenshots.length} Screens</span>
-            </button>
           )}
         </div>
       </div>
