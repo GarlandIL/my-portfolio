@@ -77,7 +77,7 @@ export function ContrastAuditCard({ onOpenCommand }: ContrastAuditCardProps) {
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-paper text-ink hover:border-ink transition-colors font-mono text-[11px]"
         >
           <FiCommand className="w-3 h-3" />
-          <span>Try ⌘K</span>
+          <span>Ctrl+K</span>
         </button>
       </div>
     </div>

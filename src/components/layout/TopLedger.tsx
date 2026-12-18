@@ -66,7 +66,7 @@ export function TopLedger({ onOpenCommand }: TopLedgerProps) {
           >
             <FiCommand className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Menu</span>
-            <kbd className="text-[10px] px-1 py-0.5 rounded bg-well text-ink/80">⌘K</kbd>
+            <kbd className="text-[10px] px-1 py-0.5 rounded bg-well text-ink/80">Ctrl+K</kbd>
           </button>
 
           <a

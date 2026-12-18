@@ -57,7 +57,8 @@ export function ProjectsSection({
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.08]">
               Real products,{' '}
-              <span className="font-serif italic font-normal">real code</span>.
+              <span className="font-serif italic font-normal">real code</span>
+              <span className="text-accent">.</span>
             </h2>
           </div>
 
@@ -109,7 +110,7 @@ export function ProjectsSection({
           <div className={featured.length > 0 ? 'pt-10 border-t border-hairline' : ''}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                Engineering Archive &amp; Experiments
+                Other Projects
               </h3>
               <span className="font-mono text-[11px] text-subtle">
                 {archive.length} {archive.length === 1 ? 'project' : 'projects'}

@@ -29,9 +29,8 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-7"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-7"
               >
-                <span className="inline-block w-5 h-px bg-accent" />
                 <span>Frontend Engineer · React · TypeScript · UI Craft</span>
               </motion.div>
 
@@ -162,7 +161,7 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
             transition={{ duration: 0.6, delay: 0.16 }}
             className="lg:col-span-5 lg:pl-4"
           >
-            <figure className="group bg-surface border border-hairline rounded-xl p-3 shadow-editorial max-w-md mx-auto lg:max-w-none">
+            <div className="group bg-surface border border-hairline rounded-xl p-3 shadow-editorial max-w-md mx-auto lg:max-w-none">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-well border border-hairline/70">
                 <img
                   src={headshot}
@@ -175,15 +174,7 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
                   className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/10 rounded-lg"
                 />
               </div>
-
-              <figcaption className="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-[11px] text-subtle">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  <span>FIG. 01 / GARLAND LEO</span>
-                </span>
-                <span>KADUNA · REMOTE</span>
-              </figcaption>
-            </figure>
+            </div>
           </motion.div>
         </div>
       </div>

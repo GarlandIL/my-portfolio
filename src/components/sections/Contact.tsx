@@ -84,7 +84,8 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
 
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.08]">
               Let&apos;s build something{' '}
-              <span className="font-serif italic font-normal">worth shipping</span>.
+              <span className="font-serif italic font-normal">worth shipping</span>
+              <span className="text-accent">.</span>
             </h2>
 
             <p className="mt-4 text-base text-muted leading-relaxed">
@@ -229,9 +230,8 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                   <input
                     id="contact-name"
                     type="text"
-                    placeholder="Alex Rivera"
                     {...register('name', { required: 'Please enter your name' })}
-                    className="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink placeholder:text-subtle focus:border-ink focus:bg-white outline-none transition-colors"
+                    className="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink focus:border-ink focus:bg-white outline-none transition-colors"
                   />
                   {errors.name && (
                     <p className="mt-1.5 text-xs text-accent">{errors.name.message}</p>
@@ -248,7 +248,6 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                   <input
                     id="contact-email"
                     type="email"
-                    placeholder="alex@company.com"
                     {...register('email', {
                       required: 'Please enter your email',
                       pattern: {
@@ -256,7 +255,7 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                         message: 'Enter a valid email address',
                       },
                     })}
-                    className="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink placeholder:text-subtle focus:border-ink focus:bg-white outline-none transition-colors"
+                    className="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink focus:border-ink focus:bg-white outline-none transition-colors"
                   />
                   {errors.email && (
                     <p className="mt-1.5 text-xs text-accent">{errors.email.message}</p>
@@ -274,7 +273,6 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                 <textarea
                   id="contact-message"
                   rows={5}
-                  placeholder="Share the role, team, project scope, or timeline..."
                   {...register('message', {
                     required: 'Please include a short message',
                     minLength: {
@@ -282,7 +280,7 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                       message: 'Please write at least a few words',
                     },
                   })}
-                  className="w-full p-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink placeholder:text-subtle focus:border-ink focus:bg-white outline-none transition-colors resize-none"
+                  className="w-full p-3.5 rounded-lg bg-paper border border-hairline text-sm text-ink focus:border-ink focus:bg-white outline-none transition-colors resize-none"
                 />
                 {errors.message && (
                   <p className="mt-1.5 text-xs text-accent">{errors.message.message}</p>
@@ -327,11 +325,7 @@ export function Contact({ onCopyEmail, emailCopied }: ContactProps) {
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <span className="font-mono text-[11px] text-subtle">
-                  Opens your mail client pre-addressed to {PROFILE.email}
-                </span>
-
+              <div className="flex justify-end pt-1">
                 <button
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors shrink-0"

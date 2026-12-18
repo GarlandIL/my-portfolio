@@ -2,7 +2,11 @@ import folioArchiveDark from '../assets/projects/folio-trivia/archive-dark.png';
 import folioArchiveLight from '../assets/projects/folio-trivia/archive-light.jpg';
 import folioComposeStudio from '../assets/projects/folio-trivia/compose-studio.jpg';
 import folioQuizEdition from '../assets/projects/folio-trivia/quiz-edition.png';
-import fyurrLanding from '../assets/projects/fyurr/landing.png';
+import persistaNpm from '../assets/projects/persista/npm-package.jpg';
+import stagebookArtists from '../assets/projects/stagebook/artists.jpg';
+import stagebookBookShow from '../assets/projects/stagebook/book-show.png';
+import stagebookHero from '../assets/projects/stagebook/hero.jpg';
+import stagebookLiveShows from '../assets/projects/stagebook/live-shows.jpg';
 import roastAuthLogin from '../assets/projects/roastcraft/auth-login.jpg';
 import roastBaristaKds from '../assets/projects/roastcraft/barista-kds.png';
 import roastHero from '../assets/projects/roastcraft/hero.jpg';
@@ -111,41 +115,41 @@ export const PROJECTS: readonly Project[] = [
     },
   },
   {
-    id: 'folio-trivia',
+    id: 'stagebook',
     number: '03',
-    title: 'Folio Trivia',
-    subtitle: 'Full-Stack Editorial Trivia Studio & REST API',
+    title: 'StageBook',
+    subtitle: 'Live Music Venue & Artist Booking Platform',
     category: 'Full Stack',
     year: '2026',
     featured: true,
-    browserLabel: 'github.com/GarlandIL/Trivia',
-    codeUrl: 'https://github.com/GarlandIL/Trivia',
+    browserLabel: 'github.com/GarlandIL/Fyurr',
+    codeUrl: 'https://github.com/GarlandIL/Fyurr',
     summary:
-      'Full-stack trivia archive, question authoring studio, and quiz platform pairing a custom dark/light editorial React interface with a Python/Flask REST API backed by PostgreSQL, SQLAlchemy, and automated backend tests.',
+      'Full-stack live music discovery and booking platform built with Next.js 15, TypeScript, TanStack Query v5, and a Flask 3 + SQLAlchemy 2 + PostgreSQL API featuring JWT ownership auth, URL-synced multi-facet search, and automatic double-booking conflict detection.',
     highlights: [
-      'Bespoke light and dark editorial UI featuring a Question Archive with difficulty meters, a live-preview Compose Studio, and a keyboard-driven Quiz Edition.',
-      'RESTful Flask API handling paginated queries (10 per page), CRUD mutations, case-insensitive PostgreSQL ILIKE search, category filters, and randomized /quizzes rounds.',
-      'SQLAlchemy relational modeling with CORS configuration, structured JSON error handlers (400, 404, 422), and a Python unittest integration suite.',
+      'Conflict-aware scheduling endpoint (POST /api/v1/shows) verifying overlapping artist and venue calendars and returning structured 409 Conflict responses with colliding show details.',
+      'Modular Flask 3 REST API with nested Blueprints, Pydantic v2 validation, Alembic migrations, Flask-JWT-Extended ownership checks, and joinedload queries eliminating N+1 round trips.',
+      'Gallery-white Next.js App Router frontend with debounced URL-synced filters, React Hook Form + Zod validation, one-click demo login, Docker Compose, and pytest/Vitest CI.',
     ],
-    stack: ['React', 'Python', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'REST API'],
+    stack: ['Next.js 15', 'TypeScript', 'TanStack Query', 'Flask 3', 'PostgreSQL', 'Docker'],
     media: {
       type: 'screenshots',
       items: [
         {
-          src: folioArchiveDark,
-          caption: 'Question Archive in dark mode with section filters, keyword search, and difficulty meters',
+          src: stagebookHero,
+          caption: 'Gallery-white live music discovery landing with city filter tabs and upcoming shows',
         },
         {
-          src: folioQuizEdition,
-          caption: 'Quiz Edition live session with progress tracking, answer verification, and keyboard shortcuts',
+          src: stagebookArtists,
+          caption: 'URL-synced Artists directory with genre filters, keyword search, and Seeking Venues toggle',
         },
         {
-          src: folioComposeStudio,
-          caption: 'Question Studio featuring difficulty calibration and a real-time archive card preview',
+          src: stagebookBookShow,
+          caption: 'Conflict-aware show booking form with automatic artist and venue overlap protection',
         },
         {
-          src: folioArchiveLight,
-          caption: 'Question Archive in editorial light mode with seamless theme switching',
+          src: stagebookLiveShows,
+          caption: 'Live Shows schedule with Upcoming/Past/All tabs, search filtering, and owner cancellations',
         },
       ],
     },
@@ -170,9 +174,13 @@ export const PROJECTS: readonly Project[] = [
     ],
     stack: ['TypeScript', 'Web Crypto API', 'Rollup', 'Jest'],
     media: {
-      type: 'blueprint',
-      route: '$ npm install persista',
-      modules: ['AES-GCM Crypto', 'TTL Expiration', 'Event Emitter', 'Quota Monitor'],
+      type: 'screenshots',
+      items: [
+        {
+          src: persistaNpm,
+          caption: 'Published persista package on npm with TypeScript declarations, zero dependencies, and weekly downloads',
+        },
+      ],
     },
   },
   {
@@ -204,29 +212,40 @@ export const PROJECTS: readonly Project[] = [
     },
   },
   {
-    id: 'fyurr',
+    id: 'folio-trivia',
     number: '06',
-    title: 'Fyurr',
-    subtitle: 'Live Music Venue & Artist Booking Platform',
+    title: 'Folio Trivia',
+    subtitle: 'Full-Stack Editorial Trivia Studio & REST API',
     category: 'Full Stack',
-    year: '2024',
+    year: '2026',
     featured: false,
-    browserLabel: 'github.com/GarlandIL/Fyurr',
-    codeUrl: 'https://github.com/GarlandIL/Fyurr',
+    browserLabel: 'github.com/GarlandIL/Trivia',
+    codeUrl: 'https://github.com/GarlandIL/Trivia',
     summary:
-      'Full-stack booking directory connecting live musical artists with local venues, featuring relational show scheduling, search discovery, and complete CRUD workflows.',
+      'Full-stack trivia archive, live-preview authoring studio, and keyboard-driven quiz platform pairing a custom dark/light editorial React UI with a Flask, SQLAlchemy, and PostgreSQL REST API tested with unittest.',
     highlights: [
-      'Relational data modeling across Venues, Artists, and scheduled Shows.',
-      'Multi-view discovery interface separating upcoming vs. past performances.',
-      'End-to-end form validation and server-rendered template architecture in Python and Flask.',
+      'Bespoke light/dark Question Archive with difficulty meters, Compose Studio preview, and interactive Quiz Edition.',
+      'Paginated Flask REST API with PostgreSQL ILIKE search, category filters, structured 400/404/422 handlers, and unittest coverage.',
     ],
-    stack: ['Python', 'Flask', 'PostgreSQL', 'JavaScript'],
+    stack: ['React', 'Python', 'Flask', 'PostgreSQL'],
     media: {
       type: 'screenshots',
       items: [
         {
-          src: fyurrLanding,
-          caption: 'Landing directory for discovering venues, artists, and shows',
+          src: folioArchiveDark,
+          caption: 'Question Archive in dark mode with section filters, keyword search, and difficulty meters',
+        },
+        {
+          src: folioQuizEdition,
+          caption: 'Quiz Edition live session with progress tracking, answer verification, and keyboard shortcuts',
+        },
+        {
+          src: folioComposeStudio,
+          caption: 'Question Studio featuring difficulty calibration and a real-time archive card preview',
+        },
+        {
+          src: folioArchiveLight,
+          caption: 'Question Archive in editorial light mode with seamless theme switching',
         },
       ],
     },

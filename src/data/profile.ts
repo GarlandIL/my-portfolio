@@ -1,7 +1,7 @@
 import type { Profile } from '../types/portfolio';
 
 export const PROFILE: Profile = {
-  name: 'Garland Leo',
+  name: 'Garland Unogwu',
   shortName: 'Garland',
   role: 'Frontend Engineer',
   location: 'Kaduna, Nigeria',

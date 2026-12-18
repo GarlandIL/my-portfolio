@@ -16,11 +16,12 @@ export function CraftSection({ onOpenCommand }: CraftSectionProps) {
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.08]">
             How I engineer{' '}
-            <span className="font-serif italic font-normal">interfaces</span>.
+            <span className="font-serif italic font-normal">interfaces</span>
+            <span className="text-accent">.</span>
           </h2>
           <p className="mt-4 text-base text-muted leading-relaxed">
-            No arbitrary percentage bars. Just the core disciplines, production tools,
-            and interaction details I rely on to ship maintainable frontend systems.
+            Core disciplines, production tools, and interaction details I rely on to
+            ship maintainable frontend systems.
           </p>
         </div>
 

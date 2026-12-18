@@ -23,7 +23,7 @@ export function Footer({ onNavigate, onOpenCommand }: FooterProps) {
             onClick={onOpenCommand}
             className="hover:text-ink transition-colors"
           >
-            Press ⌘K for commands
+            Press Ctrl+K for commands
           </button>
           <span className="text-hairline">|</span>
           <button

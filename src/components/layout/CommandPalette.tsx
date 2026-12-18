@@ -259,9 +259,9 @@ export function CommandPalette({
 
             <div className="px-4 py-2.5 border-t border-hairline bg-paper/60 flex items-center justify-between font-mono text-[11px] text-subtle">
               <div className="flex items-center gap-3">
-                <span>↑↓ Navigate</span>
-                <span>↵ Select</span>
-                <span>Esc Close</span>
+                <span>Arrows: Navigate</span>
+                <span>Enter: Select</span>
+                <span>Esc: Close</span>
               </div>
               <span>{PROFILE.name}</span>
             </div>

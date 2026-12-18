@@ -30,11 +30,16 @@ export function ArchiveProjectCard({
             src={project.media.items[0].src}
             alt={project.media.items[0].caption || project.title}
             loading="lazy"
-            className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+            className="w-full h-full object-cover object-left-top group-hover:scale-[1.03] transition-transform duration-500"
           />
           <span className="absolute top-2.5 right-2.5 p-1.5 rounded-md bg-ink/80 text-paper opacity-0 group-hover:opacity-100 transition-opacity">
             <FiMaximize2 className="w-3.5 h-3.5" />
           </span>
+          {project.media.items.length > 1 && (
+            <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-ink/80 text-paper font-mono text-[10px]">
+              {project.media.items.length} screens
+            </span>
+          )}
         </button>
       ) : project.media.type === 'blueprint' ? (
         <div className="aspect-[16/10] w-full border-b border-hairline bg-paper blueprint-dots p-4 flex flex-col justify-between">

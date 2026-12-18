@@ -1,4 +1,4 @@
-# Garland Leo | Frontend Engineer Portfolio
+# Garland Unogwu | Frontend Engineer Portfolio
 
 Personal portfolio built with **React 19**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, styled around an editorial light design system with crisp hairlines, zero generic gradients, and keyboard-first navigation.
 
