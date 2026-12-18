@@ -92,8 +92,8 @@ export function CommandPalette({
     const projectItems: CommandItem[] = PROJECTS.map((project) => ({
       id: `project-${project.id}`,
       group: 'Projects',
-      label: `${project.title}: ${project.subtitle}`,
-      meta: project.year,
+      label: project.title,
+      meta: `${project.category} · ${project.year}`,
       icon: <FiArrowUpRight className="w-4 h-4" />,
       action: () => onSelectProject(project),
     }));

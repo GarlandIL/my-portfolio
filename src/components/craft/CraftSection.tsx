@@ -12,7 +12,7 @@ export function CraftSection({ onOpenCommand }: CraftSectionProps) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
         <div className="max-w-2xl mb-14">
           <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-3">
-            <span className="text-accent">03</span> / Craft &amp; Capabilities
+            <span className="text-accent">03</span> / Capabilities
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.08]">
             How I engineer{' '}

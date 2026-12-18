@@ -14,7 +14,7 @@ export function Footer({ onNavigate, onOpenCommand }: FooterProps) {
     <footer className="pb-24 sm:pb-28 pt-10 bg-paper">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-subtle">
         <div>
-          © {year} {PROFILE.name}. Designed &amp; engineered with React, TypeScript, Tailwind &amp; Framer Motion.
+          © {year} {PROFILE.name}. Built with React, TypeScript, Tailwind, and Framer Motion.
         </div>
 
         <div className="flex items-center gap-4">

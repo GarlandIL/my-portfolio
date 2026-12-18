@@ -115,7 +115,7 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
                   Core Stack
                 </div>
                 <div className="text-sm font-medium text-ink">
-                  React, TypeScript, Angular, Tailwind
+                  React, Next.js, TypeScript, Tailwind
                 </div>
               </div>
               <div>
@@ -123,7 +123,7 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
                   Focus
                 </div>
                 <div className="text-sm font-medium text-ink">
-                  UI Systems, Motion &amp; Full-Stack UX
+                  UI Systems, Motion, and Full-Stack UX
                 </div>
               </div>
               <div className="col-span-2 sm:col-span-1">

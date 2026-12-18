@@ -10,10 +10,10 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     index: '02',
-    title: 'Styling & Motion',
+    title: 'Styling and Motion',
     description:
       'Precision layouts, design tokens, and purposeful spring physics that make interfaces feel responsive rather than decorative.',
-    tools: ['Tailwind CSS', 'CSS Grid & Flexbox', 'SASS', 'Framer Motion', 'Figma-to-Code'],
+    tools: ['Tailwind CSS', 'CSS Grid', 'SASS', 'Framer Motion', 'Figma-to-Code'],
   },
   {
     index: '03',
@@ -24,10 +24,10 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     index: '04',
-    title: 'Quality & Shipping',
+    title: 'Testing and Shipping',
     description:
       'Keyboard accessibility, automated test coverage, clean version control, and reliable production deployments.',
-    tools: ['Git & GitHub', 'Jest', 'Web Accessibility (a11y)', 'Docker', 'Vite'],
+    tools: ['Git', 'Jest', 'Vitest', 'Web Accessibility (a11y)', 'Docker', 'Vite'],
   },
 ];
 
@@ -35,7 +35,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   {
     id: 'snappy',
     label: 'Snappy',
-    note: 'Default UI controls & docks',
+    note: 'Default UI controls and docks',
     transition: { type: 'spring', stiffness: 460, damping: 32, mass: 0.8 },
     code: 'spring({ stiffness: 460, damping: 32 })',
   },
@@ -70,7 +70,7 @@ export const TOKEN_PAIRS: readonly ColorTokenPair[] = [
     fg: '#141413',
     bgName: 'paper',
     bg: '#F4F1EA',
-    sample: 'Headlines & primary interface copy',
+    sample: 'Headlines and primary interface copy',
   },
   {
     id: 'muted-paper',
@@ -79,7 +79,7 @@ export const TOKEN_PAIRS: readonly ColorTokenPair[] = [
     fg: '#5A5750',
     bgName: 'paper',
     bg: '#F4F1EA',
-    sample: 'Descriptions & secondary metadata',
+    sample: 'Descriptions and secondary metadata',
   },
   {
     id: 'paper-ink',
@@ -88,7 +88,7 @@ export const TOKEN_PAIRS: readonly ColorTokenPair[] = [
     fg: '#F4F1EA',
     bgName: 'ink',
     bg: '#141413',
-    sample: 'Primary CTAs & floating navigation',
+    sample: 'Primary CTAs and floating navigation',
   },
   {
     id: 'surface-accent',
@@ -97,6 +97,6 @@ export const TOKEN_PAIRS: readonly ColorTokenPair[] = [
     fg: '#FAF8F4',
     bgName: 'accent',
     bg: '#D9381E',
-    sample: 'Interactive hover & active emphasis',
+    sample: 'Interactive hover and active states',
   },
 ];
