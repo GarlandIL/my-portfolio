@@ -66,8 +66,8 @@ export function CommandPalette({
       {
         id: 'open-resume',
         group: 'Links',
-        label: 'Open Resume (Google Drive)',
-        meta: 'External',
+        label: 'Open Resume (PDF)',
+        meta: 'PDF',
         icon: <FiFileText className="w-4 h-4" />,
         action: () => window.open(PROFILE.resume, '_blank', 'noopener,noreferrer'),
       },

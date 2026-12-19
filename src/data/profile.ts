@@ -13,6 +13,5 @@ export const PROFILE: Profile = {
   phoneHref: 'tel:+2348135206900',
   github: 'https://github.com/GarlandIL',
   linkedin: 'https://www.linkedin.com/in/garland-leo-681112240/',
-  resume:
-    'https://drive.google.com/file/d/1ZTUFGP5vsGuh_rstspYZP_JdrKh3xDj_/view?usp=drive_link',
+  resume: '/Garland-Unogwu-CV.pdf',
 };
