@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiArrowUpRight, FiCommand } from 'react-icons/fi';
+import { FiCommand, FiFileText } from 'react-icons/fi';
 import { PROFILE } from '../../data/profile';
 
 interface TopLedgerProps {
@@ -73,10 +73,10 @@ export function TopLedger({ onOpenCommand }: TopLedgerProps) {
             href={PROFILE.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 h-8 px-3 rounded-md bg-ink text-paper text-xs font-medium hover:bg-accent transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-ink text-paper text-xs font-medium hover:bg-accent transition-colors"
           >
+            <FiFileText className="w-3.5 h-3.5" />
             <span>Resume</span>
-            <FiArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

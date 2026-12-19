@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 import {
   FiArrowDown,
-  FiArrowUpRight,
   FiCheck,
   FiCopy,
+  FiFileText,
   FiGithub,
   FiLinkedin,
 } from 'react-icons/fi';
@@ -80,8 +80,8 @@ export function Hero({ onNavigate, onCopyEmail, emailCopied }: HeroProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-hairline bg-surface text-ink text-sm font-medium hover:border-ink transition-colors"
                 >
+                  <FiFileText className="w-4 h-4" />
                   <span>View Resume</span>
-                  <FiArrowUpRight className="w-4 h-4" />
                 </a>
 
                 <button
