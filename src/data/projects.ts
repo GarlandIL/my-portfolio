@@ -20,14 +20,7 @@ import stagebookArtists from '../assets/projects/stagebook/artists.jpg';
 import stagebookBookShow from '../assets/projects/stagebook/book-show.png';
 import stagebookHero from '../assets/projects/stagebook/hero.jpg';
 import stagebookLiveShows from '../assets/projects/stagebook/live-shows.jpg';
-import type { Project, ProjectFilter } from '../types/portfolio';
-
-export const PROJECT_FILTERS: readonly ProjectFilter[] = [
-  'All',
-  'Full Stack',
-  'Machine Learning',
-  'Open Source',
-];
+import type { Project } from '../types/portfolio';
 
 export const PROJECTS: readonly Project[] = [
   {

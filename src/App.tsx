@@ -14,13 +14,12 @@ import { useActiveSection } from './hooks/useActiveSection';
 import { useClipboard } from './hooks/useClipboard';
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut';
 import { useToast } from './hooks/useToast';
-import type { Project, ProjectFilter, SectionId } from './types/portfolio';
+import type { Project, SectionId } from './types/portfolio';
 
 const SECTION_IDS: readonly SectionId[] = NAV_SECTIONS.map((section) => section.id);
 
 export function App() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
-  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('All');
 
   const activeSection = useActiveSection(SECTION_IDS);
   const { copied: emailCopied, copy: copyToClipboard } = useClipboard();
@@ -43,27 +42,14 @@ export function App() {
 
   const handleSelectProject = useCallback(
     (project: Project) => {
-      const scrollToCard = () => {
-        const el = document.getElementById(`project-${project.id}`);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          handleNavigate('work');
-        }
-      };
-
-      // Reset project filter if the selected project is currently hidden
-      if (projectFilter !== 'All' && project.category !== projectFilter) {
-        setProjectFilter('All');
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(scrollToCard);
-        });
-        return;
+      const el = document.getElementById(`project-${project.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        handleNavigate('work');
       }
-
-      scrollToCard();
     },
-    [handleNavigate, projectFilter]
+    [handleNavigate]
   );
 
   const handleCopyEmail = useCallback(async () => {
@@ -91,10 +77,7 @@ export function App() {
             onCopyEmail={() => void handleCopyEmail()}
             emailCopied={emailCopied}
           />
-          <ProjectsSection
-            activeFilter={projectFilter}
-            onChangeFilter={setProjectFilter}
-          />
+          <ProjectsSection />
           <CraftSection onOpenCommand={() => setIsCommandOpen(true)} />
           <Contact
             onCopyEmail={() => void handleCopyEmail()}

@@ -25,7 +25,6 @@ export interface Profile {
 }
 
 export type ProjectCategory = 'Full Stack' | 'Machine Learning' | 'Open Source';
-export type ProjectFilter = 'All' | ProjectCategory;
 
 export interface ProjectScreenshot {
   readonly src: string;
